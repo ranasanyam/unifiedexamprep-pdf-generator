@@ -1,0 +1,415 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+/* Shared A4 Sheet Styling (210mm x 297mm) */
+.a4-page {
+  width: 210mm;
+  height: 297mm;
+  background: #ffffff;
+  position: relative;
+  box-sizing: border-box;
+  padding: 12mm 13mm 12mm 13mm;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14);
+  margin: 0 auto 24px auto;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+  color-adjust: exact !important;
+}
+
+.a4-watermark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.a4-watermark img {
+  width: 118mm;
+  max-width: 72%;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+}
+
+.a4-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.uep-header-full {
+  background-color: #0f172a;
+  border-bottom: 3.5px solid #f97316;
+  padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  border-radius: 2px 2px 0 0;
+}
+
+.uep-header-compact {
+  background-color: #0f172a;
+  border-bottom: 2.5px solid #f97316;
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 9px;
+  border-radius: 2px 2px 0 0;
+}
+
+.uep-class-badge {
+  border: 1.5px solid #f97316;
+  background-color: rgba(15, 23, 42, 0.85);
+  padding: 4px 10px;
+  text-align: center;
+  line-height: 1.25;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.uep-logo-box {
+  width: 46px;
+  height: 46px;
+  background: #000000;
+  border-radius: 6px;
+  padding: 2px;
+  border: 1px solid rgba(249, 115, 22, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.uep-logo-box-sm {
+  width: 28px;
+  height: 28px;
+  background: #000000;
+  border-radius: 4px;
+  padding: 1px;
+  border: 1px solid rgba(249, 115, 22, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.uep-question {
+  padding: 7px 0 8px 0;
+  border-bottom: 1px solid #e2e8f0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.uep-q-num {
+  color: #ea580c;
+  font-weight: 700;
+  margin-right: 4px;
+}
+
+.uep-q-en {
+  font-size: 10pt;
+  line-height: 1.42;
+  color: #1e293b;
+}
+
+.uep-q-hi {
+  font-family: var(--font-devanagari), var(--font-inter), sans-serif;
+  font-size: 9.7pt;
+  line-height: 1.48;
+  color: #334155;
+  margin-top: 2px;
+}
+
+.uep-options-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px 10px;
+  margin-top: 5px;
+  font-size: 9.4pt;
+  color: #334155;
+}
+
+.uep-options-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 14px;
+  margin-top: 5px;
+  font-size: 9.4pt;
+  color: #334155;
+}
+
+.uep-opt-label {
+  font-weight: 700;
+  color: #0f172a;
+  margin-right: 3px;
+}
+
+.uep-ak-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12pt;
+  font-weight: 700;
+  color: #0f172a;
+  margin-top: 12px;
+  margin-bottom: 7px;
+  border-left: 4px solid #f97316;
+  padding-left: 8px;
+}
+
+.uep-ak-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.2pt;
+  text-align: center;
+}
+
+.uep-ak-table th {
+  background-color: #0f172a;
+  color: #ffffff;
+  font-weight: 700;
+  padding: 5px 4px;
+  border: 1px solid #0f172a;
+}
+
+.uep-ak-table td {
+  padding: 4.5px 4px;
+  border: 1px solid #cbd5e1;
+}
+
+.uep-ak-table tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+.uep-ak-q {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.uep-ak-a {
+  font-weight: 700;
+  color: #ea580c;
+}
+
+.uep-social-box {
+  margin-top: 10px;
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid #0f172a;
+  padding: 7px 12px;
+  font-size: 8.6pt;
+  color: #334155;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.uep-footer {
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1.5px solid #f97316;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 8.4pt;
+  color: #334155;
+}
+
+.preview-stage {
+  transform-origin: top center;
+  transition: transform 0.15s ease;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  html, body {
+    width: 210mm;
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-container {
+    display: block !important;
+    position: static !important;
+    width: 210mm !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    transform: none !important;
+    background: #ffffff !important;
+  }
+
+  .a4-page {
+    margin: 0 !important;
+    box-shadow: none !important;
+    page-break-after: always;
+    break-after: page;
+    width: 210mm !important;
+    height: 297mm !important;
+  }
+
+  .a4-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
+
+/* 16:9 Widescreen Teaching Slide (Class Notes PDF) */
+.slide-page {
+  width: 338.67mm;
+  height: 190.5mm;
+  background: #ffffff;
+  position: relative;
+  box-sizing: border-box;
+  padding: 5.5mm 6.5mm 4.5mm 6.5mm;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.16);
+  margin: 0 auto 24px auto;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+  color-adjust: exact !important;
+}
+
+.slide-header {
+  background-color: #0f172a;
+  border-bottom: 3.5px solid #f97316;
+  padding: 7px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.slide-card {
+  flex: 1;
+  min-height: 0;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-left: 5px solid #f97316;
+  padding: 12px 18px 12px 18px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.slide-q-en {
+  font-size: 13.5pt;
+  font-weight: 700;
+  line-height: 1.38;
+  color: #0f172a;
+}
+
+.slide-q-hi {
+  font-family: var(--font-devanagari), var(--font-inter), sans-serif;
+  font-size: 13.2pt;
+  font-weight: 700;
+  line-height: 1.44;
+  color: #0f172a;
+  margin-top: 4px;
+}
+
+.slide-options-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.slide-option-pill {
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 11.5pt;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.3;
+}
+
+.slide-workspace {
+  flex: 1;
+  min-height: 0;
+  margin-top: 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 3px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+}
+
+.slide-wm-box {
+  width: 52mm;
+  height: 52mm;
+  border-radius: 14px;
+  background: rgba(241, 245, 249, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.slide-footer {
+  margin-top: 7px;
+  padding-top: 5px;
+  border-top: 2px solid #f97316;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 9.2pt;
+  color: #0f172a;
+}
+
+@media print {
+  .slide-page {
+    margin: 0 !important;
+    box-shadow: none !important;
+    page-break-after: always;
+    break-after: page;
+    width: 338.67mm !important;
+    height: 190.5mm !important;
+  }
+
+  .slide-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
