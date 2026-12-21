@@ -47,6 +47,8 @@ interface SlideMeta {
 const DEFAULT_HEADER_LOGO = "/images/uep-logo-header.png";
 const DEFAULT_WM_LOGO = "/images/uep-logo-watermark.png";
 const STORAGE_KEY = "uep_nextjs_class_notes_slides_v1";
+const SLIDE_W = 1280;
+const SLIDE_H = 720;
 
 const DEMO_SLIDES: SlideItem[] = [
   {
@@ -103,7 +105,6 @@ function uid() {
   return "s_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6);
 }
 
-// Render simple ^exponent syntax (e.g., 2^222 or 2^{10!}) cleanly as <sup>
 function renderMathText(text: string): React.ReactNode {
   if (!text || !text.includes("^")) return text;
   const parts = text.split(/(\^\{[^}]+\}|\^[A-Za-z0-9!+\-]+)/g);
@@ -269,10 +270,9 @@ export default function ClassNotesSlidesPage() {
   const fitZoom = useCallback(() => {
     const el = previewScrollRef.current;
     if (!el) return;
-    const avail = el.clientWidth - 40;
-    // 338.67mm ≈ 1280px at 96dpi
-    if (avail > 200) {
-      setZoom(Math.min(0.95, Math.max(0.32, avail / 1280)));
+    const avail = el.clientWidth - 28;
+    if (avail > 160) {
+      setZoom(Math.min(0.95, Math.max(0.24, avail / SLIDE_W)));
     }
   }, []);
 
@@ -280,23 +280,21 @@ export default function ClassNotesSlidesPage() {
     fitZoom();
     window.addEventListener("resize", fitZoom);
     return () => window.removeEventListener("resize", fitZoom);
-  }, [fitZoom]);
+  }, [fitZoom, mobileView]);
 
-  // Compute sequential question numbers skipping blank board slides
   let qCounter = meta.startNumber - 1;
   const slideNumbers = slides.map((s) => (s.type === "question" ? ++qCounter : null));
   const parsedBulkCount = parseBulkSlides(bulkText).length;
 
   return (
-    <div className="h-screen flex flex-col overflow-hidden">
-      {/* Override @page specifically for 16:9 widescreen slides on this route */}
+    <div className="print-root h-screen flex flex-col overflow-hidden">
       <style>{`
         @page {
           size: 338.67mm 190.5mm;
           margin: 0;
         }
         @media print {
-          html, body, .print-container {
+          html, body {
             width: 338.67mm !important;
           }
         }
@@ -435,7 +433,6 @@ export default function ClassNotesSlidesPage() {
             </button>
           </div>
 
-          {/* Tab 1: Slides List */}
           {activeTab === "slides" && (
             <div className="flex-1 flex flex-col min-h-0">
               <div className="px-3 py-2.5 border-b border-slate-100 flex items-center justify-between gap-2 bg-white shrink-0">
@@ -574,11 +571,9 @@ export default function ClassNotesSlidesPage() {
                       {isOpen && s.type === "question" && (
                         <div className="px-3 pb-3 pt-1 border-t border-slate-100 space-y-2.5 bg-slate-50/50">
                           <div>
-                            <div className="flex items-center justify-between mb-1">
-                              <label className="text-[11px] font-semibold text-slate-600">
-                                English Question (supports powers like 2^222)
-                              </label>
-                            </div>
+                            <label className="block text-[11px] font-semibold text-slate-600 mb-1">
+                              English Question (supports powers like 2^222)
+                            </label>
                             <textarea
                               rows={2}
                               value={s.en}
@@ -652,7 +647,6 @@ export default function ClassNotesSlidesPage() {
             </div>
           )}
 
-          {/* Tab 2: Header & Branding */}
           {activeTab === "details" && (
             <div className="flex-1 overflow-y-auto p-4 space-y-4">
               <div className="space-y-3">
@@ -819,7 +813,6 @@ export default function ClassNotesSlidesPage() {
             </div>
           )}
 
-          {/* Tab 3: Bulk Import */}
           {activeTab === "bulk" && (
             <div className="flex-1 overflow-y-auto p-4 space-y-3">
               <div className="flex flex-wrap gap-2">
@@ -898,7 +891,7 @@ export default function ClassNotesSlidesPage() {
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
-                onClick={() => setZoom((z) => Math.max(0.3, z - 0.08))}
+                onClick={() => setZoom((z) => Math.max(0.24, z - 0.08))}
                 className="p-1 rounded hover:bg-slate-100 text-slate-600"
               >
                 <ZoomOut className="w-4 h-4" />
@@ -923,13 +916,28 @@ export default function ClassNotesSlidesPage() {
             </div>
           </div>
 
-          <div ref={previewScrollRef} className="print-container flex-1 overflow-auto p-4 sm:p-6">
-            <div className="preview-stage print-container" style={{ transform: `scale(${zoom})` }}>
-              {slides.map((s, idx) => {
-                const qNum = slideNumbers[idx];
-                return (
-                  <section key={s.id} className="slide-page">
-                    {/* Top Dark Navy Header Bar */}
+          <div
+            ref={previewScrollRef}
+            className="print-container flex-1 overflow-auto p-3 sm:p-6 flex flex-col items-center gap-5"
+          >
+            {slides.map((s, idx) => {
+              const qNum = slideNumbers[idx];
+              return (
+                <div
+                  key={s.id}
+                  className="slide-scale-wrap shrink-0"
+                  style={{
+                    width: `${Math.round(SLIDE_W * zoom)}px`,
+                    height: `${Math.round(SLIDE_H * zoom)}px`,
+                  }}
+                >
+                  <section
+                    className="slide-page"
+                    style={{
+                      transform: `scale(${zoom})`,
+                      transformOrigin: "top left",
+                    }}
+                  >
                     <header className="slide-header">
                       <div className="flex items-center gap-3 min-w-0">
                         <div className="w-9 h-9 rounded bg-black border border-orange-500/40 p-0.5 flex items-center justify-center shrink-0 overflow-hidden">
@@ -939,14 +947,14 @@ export default function ClassNotesSlidesPage() {
                             className="w-full h-full object-contain"
                           />
                         </div>
-                        <div className="text-[12pt] font-bold truncate">
+                        <div className="text-[16px] font-bold truncate">
                           <span className="text-[#f97316]">{meta.brand}</span>
                           <span className="text-slate-400 mx-2.5">|</span>
                           <span className="text-white">{meta.headerTitle}</span>
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-4 shrink-0 text-[9.5pt] font-medium text-slate-200">
+                      <div className="flex items-center gap-4 shrink-0 text-[13px] font-medium text-slate-200">
                         {meta.ytHandle && (
                           <span className="inline-flex items-center gap-1.5">
                             <YouTubeBadgeIcon size={15} />
@@ -962,7 +970,6 @@ export default function ClassNotesSlidesPage() {
                       </div>
                     </header>
 
-                    {/* Main White Card with Thick Left Orange Accent */}
                     <div className="slide-card">
                       {s.type === "question" && (
                         <>
@@ -984,8 +991,12 @@ export default function ClassNotesSlidesPage() {
                         </>
                       )}
 
-                      {/* Blank Pen-Tablet Solving Workspace with Centered Watermark */}
-                      <div className="slide-workspace" style={s.type === "blank" ? { marginTop: 0, border: "none" } : undefined}>
+                      <div
+                        className="slide-workspace"
+                        style={
+                          s.type === "blank" ? { marginTop: 0, border: "none" } : undefined
+                        }
+                      >
                         {meta.showWatermark && (
                           <div className="slide-wm-box">
                             <img
@@ -1003,7 +1014,6 @@ export default function ClassNotesSlidesPage() {
                       </div>
                     </div>
 
-                    {/* Bottom Footer Strip */}
                     <footer className="slide-footer">
                       {meta.ytUrl && (
                         <span className="inline-flex items-center gap-1.5">
@@ -1022,9 +1032,9 @@ export default function ClassNotesSlidesPage() {
                       )}
                     </footer>
                   </section>
-                );
-              })}
-            </div>
+                </div>
+              );
+            })}
           </div>
         </main>
       </div>

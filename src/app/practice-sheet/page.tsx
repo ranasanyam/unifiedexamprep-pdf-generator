@@ -544,7 +544,7 @@ export default function PracticeSheetPage() {
   const parsedBulkCount = parseBulkText(bulkText).length;
 
   return (
-    <div className="h-screen flex flex-col overflow-hidden">
+    <div className="print-root h-screen flex flex-col overflow-hidden">
       <TopNav
         subtitle={`${questions.length} Questions • ${pages.length} A4 Page${pages.length === 1 ? "" : "s"}`}
         rightSlot={
