@@ -20,6 +20,8 @@ import {
   ImagePlus,
   Square,
 } from "lucide-react";
+import { exportClassNotesPptx } from '@/lib/exportClassNotestPptx';
+
 
 interface SlideItem {
   id: string;
@@ -230,6 +232,21 @@ export default function ClassNotesSlidesPage() {
   const [toast, setToast] = useState<string | null>(null);
 
   const previewScrollRef = useRef<HTMLDivElement | null>(null);
+  const [exportingPptx, setExportingPptx] = useState(false);
+
+  const handleDownloadPptx = async () => {
+    if (slides.length === 0) return showToast("Add at least one slide first.");
+    try {
+      setExportingPptx(true);
+      await exportClassNotesPptx(slides, meta);
+      showToast("PPTX file downloaded!");
+    } catch {
+      showToast("Could not generate PPTX. Please try again.");
+    } finally {
+      setExportingPptx(false);
+    }
+  };
+
 
   const showToast = useCallback((msg: string) => {
     setToast(msg);
@@ -383,6 +400,16 @@ export default function ClassNotesSlidesPage() {
               <Printer className="w-4 h-4" />
               <span>Download / Print PDF</span>
             </button>
+            <button
+  type="button"
+  disabled={exportingPptx}
+  onClick={handleDownloadPptx}
+  className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white text-xs sm:text-sm font-semibold shadow-sm transition"
+>
+  <Presentation className="w-4 h-4" />
+  <span>{exportingPptx ? "Building..." : "Download PPTX"}</span>
+</button>
+
           </>
         }
       />
